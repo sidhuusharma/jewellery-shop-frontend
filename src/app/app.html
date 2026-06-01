@@ -1,0 +1,52 @@
+<div class="container">
+
+  <h1>Jewellery Shop Management System</h1>
+
+  <div class="form-box">
+    <input type="text" placeholder="Product Name" [(ngModel)]="product.name">
+    <input type="text" placeholder="Category" [(ngModel)]="product.category">
+    <input type="number" placeholder="Weight" [(ngModel)]="product.weight">
+    <input type="number" placeholder="Price" [(ngModel)]="product.price">
+    <input type="number" placeholder="Stock Quantity" [(ngModel)]="product.stockQuantity">
+
+    <button (click)="addProduct()">Add Product</button>
+  </div>
+
+  <h2>Product List</h2>
+
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Weight</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Update Price</th>
+      <th>Delete</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let p of products">
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.category }}</td>
+      <td>{{ p.weight }}</td>
+      <td>₹{{ p.price }}</td>
+      <td>{{ p.stockQuantity }}</td>
+
+      <td>
+        <input #newPrice type="number" placeholder="New Price">
+        <button (click)="updatePrice(p.id!, newPrice.value)">Update</button>
+      </td>
+
+      <td>
+        <button class="delete-btn" (click)="deleteProduct(p.id!)">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
